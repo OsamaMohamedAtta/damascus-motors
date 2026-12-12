@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>تفاصيل السيارة</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+
+    <!-- ICONS -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background: #050505;
+            color: #fff;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 0;
+        }
+
+        .card {
+            background: #0d0d0d;
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 25px;
+            overflow: hidden;
+        }
+
+        .img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+        }
+
+        .content {
+            padding: 25px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .price {
+            color: rgb(187, 2, 2);
+            font-size: 28px;
+            font-weight: 900;
+            margin-top: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .box {
+            background: #151515;
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .label {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .value {
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        button,
+        a {
+            flex: 1;
+            text-align: center;
+            padding: 14px;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .gold {
+            background: rgb(187, 2, 2);
+            color: #fff;
+        }
+
+        .dark {
+            background: #151515;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        @media(max-width:768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .img {
+                height: 280px;
+            }
+
+            .content {
+                padding: 0px;
+            }
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 999;
+            background: rgba(0, 0, 0, .7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .nav-content {
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo img {
+            width: 125px;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: rgb(187, 2, 2);
+        }
+
+        .nav-btn {
+            background: rgb(187, 2, 2);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 800;
+        }
+
+        /* HERO */
+
+        .car-hero {
+            height: 60vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #050505, transparent);
+            z-index: 1;
+        }
+
+        /* BREADCRUMB */
+
+        .breadcrumb {
+            padding: 30px 0;
+            color: #888;
+        }
+
+        .breadcrumb a {
+            color: rgb(187, 2, 2);
+            text-decoration: none;
+        }
+
+        /* LAYOUT */
+
+        .car-layout {
+            display: grid;
+            grid-template-columns: 2fr 380px;
+            gap: 30px;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 110px;
+            height: fit-content;
+        }
+
+        .sidebar-card {
+            background: #0d0d0d;
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-card h3 {
+            margin-top: 0;
+        }
+
+        .sidebar-card p {
+            color: #999;
+            line-height: 1.8;
+        }
+
+        .sidebar-btn {
+            display: block;
+            background: rgb(187, 2, 2);
+            color: #fff;
+            text-align: center;
+            padding: 14px;
+            border-radius: 15px;
+            text-decoration: none;
+            margin-top: 20px;
+            font-weight: 700;
+        }
+
+        /* SIMILAR */
+
+        .similar-section {
+            margin-top: 60px;
+        }
+
+        .similar-section h2 {
+            margin-bottom: 25px;
+            font-size: 32px;
+        }
+
+        .similar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .similar-card {
+            background: #111;
+            border-radius: 20px;
+            overflow: hidden;
+            text-decoration: none;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, .08);
+            transition: .3s;
+        }
+
+        .similar-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .similar-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .similar-content {
+            padding: 15px;
+        }
+
+        .similar-content h3 {
+            margin: 0;
+        }
+
+        .similar-content p {
+            color: rgb(187, 2, 2);
+            font-weight: 800;
+        }
+
+        /* ========================= */
+        /* CONTACT SECTION */
+        /* ========================= */
+
+        .contact-section {
+            padding: 100px 0;
+        }
+
+        .dark-btn {
+            background: #151515;
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .contact-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-card {
+            background: #151515;
+            padding: 25px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .info-card i {
+            width: 60px;
+            height: 60px;
+            background: rgb(187, 2, 2);
+            color: #000;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .info-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .info-card p {
+            color: #999;
+        }
+
+        /* ========================= */
+        /* FOOTER */
+        /* ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #050505;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .footer {
+            padding-top: 90px;
+            border-top: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            padding-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-size: 34px;
+            font-weight: 900;
+            color: rgb(187, 2, 2);
+            margin-bottom: 20px;
+        }
+
+        .footer-text {
+            color: #999;
+            line-height: 2;
+            margin-bottom: 30px;
+            max-width: 400px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 25px;
+            font-size: 22px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 15px;
+            color: #999 !important;
+        }
+
+        .footer-col ul li a {
+            transition: .3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: rgb(187, 2, 2);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 50px !important;
+            height: 50px !important;
+            background: #151515;
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: .3s;
+            font-size: 20px;
+        }
+
+        .social-icons a:hover {
+            background: rgb(187, 2, 2);
+            color: #000;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            padding: 30px 0;
+            text-align: center;
+            color: #777;
+        }
+
+        /* ========================= */
+        /* RESPONSIVE */
+        /* ========================= */
+
+        @media(max-width:1000px) {
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                padding: 40px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+        @media(max-width:768px) {
+
+            .contact-content h2 {
+                font-size: 38px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+            }
+
+            .contact-btn {
+                justify-content: center;
+            }
+
+            .social-icons {
+                flex-wrap: wrap;
+            }
+
+        }
+
+        @media(max-width:480px) {
+
+            .contact-wrapper {
+                padding: 25px;
+                border-radius: 25px;
+            }
+
+            .contact-content h2 {
+                font-size: 30px;
+            }
+
+            .footer-logo {
+                font-size: 28px;
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media(max-width:1000px) {
+
+            .car-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+        }
+
+        @media(max-width:768px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-image {
+                height: 100%;
+            }
+
+            .car-hero {
+                height: 40vh;
+            }
+
+            .logo img {
+                width: 100px;
+            }
+
+            .nav-btn {
+                font-size: 15px;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="container nav-content">
+
+            <div class="logo">
+                <img src="logo.png" alt="Damascus Motors">
+            </div>
+
+            <div class="nav-links">
+
+                <a href="index.html">
+                    الرئيسية
+                </a>
+
+                <a href="index.html#cars">
+                    السيارات
+                </a>
+
+                <a href="index.html#about">
+                    من نحن
+                </a>
+
+                <a href="index.html#contact">
+                    تواصل معنا
+                </a>
+
+            </div>
+
+            <div>
+                <a href="https://wa.me/971502696060" class="nav-btn">
+                    واتساب
+                </a>
+            </div>
+
+
+        </div>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="car-hero">
+
+        <div class="overlay"></div>
+
+        <img id="heroImage" class="hero-image">
+
+    </section>
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+        <!-- BREADCRUMB -->
+
+        <div class="breadcrumb">
+
+            <a href="index.html">
+                الرئيسية
+            </a>
+
+            /
+
+            <a href="index.html#cars">
+                السيارات
+            </a>
+
+            /
+
+            <span id="carNameBread"></span>
+
+        </div>
+
+        <!-- CONTENT -->
+
+        <div class="car-layout">
+
+            <!-- LEFT -->
+
+            <div class="car-main">
+
+                <div id="car"></div>
+
+                <!-- SIMILAR -->
+
+                <div class="similar-section">
+
+                    <h2>
+                        سيارات مشابهة
+                    </h2>
+
+                    <div class="similar-grid" id="similarCars"></div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT -->
+
+            <div class="sidebar">
+
+                <div class="sidebar-card">
+
+                    <h3>
+                        تحتاج مساعدة؟
+                    </h3>
+
+                    <p>
+                        تواصل معنا الآن لمعرفة تفاصيل السيارة وخيارات التمويل.
+                    </p>
+
+                    <a href="https://wa.me/971502696060" class="sidebar-btn" target="_blank">
+
+                        واتساب مباشر
+
+                    </a>
+
+                </div>
+
+                <div class="sidebar-card">
+
+                    <h3>
+                        مشاركة السيارة
+                    </h3>
+
+                    <div id="qrcode"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- FOOTER -->
+    <!-- ========================= -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <!-- ABOUT -->
+
+                <div class="footer-col">
+
+                    <div class="footer-logo">
+                        Damascus Motors
+                    </div>
+
+                    <p class="footer-text">
+
+                        معرض دمشق للسيارات يوفر أفضل السيارات الفاخرة والمستعملة بحالة ممتازة مع خيارات تمويل وأقساط
+                        مرنة داخل الإمارات.
+
+                    </p>
+
+                    <!-- SOCIAL -->
+
+                    <div class="social-icons">
+
+                        <a href="https://www.facebook.com/share/1GVKHXUvAY/?mibextid=wwXIfr" target="_blank">
+
+                            <i class="fa-brands fa-facebook-f"></i>
+
+                        </a>
+
+                        <a href="https://www.instagram.com/damascusmotors60/" target="_blank">
+
+                            <i class="fa-brands fa-instagram"></i>
+
+                        </a>
+
+                        <a href="https://www.tiktok.com/@damascus.motors6" target="_blank">
+
+                            <i class="fa-brands fa-tiktok"></i>
+
+                        </a>
+
+                        <a href="https://wa.me/971502696060" target="_blank">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- LINKS -->
+
+                <div class="footer-col">
+
+                    <h3>
+                        روابط سريعة
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            <a href="index.html">
+                                الرئيسية
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="index.html#cars">
+                                السيارات
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="index.html#about">
+                                من نحن
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="index.html#contact">
+                                تواصل معنا
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <!-- SERVICES -->
+
+                <div class="footer-col">
+
+                    <h3>
+                        خدماتنا
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            بيع سيارات فاخرة
+                        </li>
+
+                        <li>
+                            تمويل وتقسيط
+                        </li>
+
+                        <li>
+                            استبدال السيارات
+                        </li>
+
+                        <li>
+                            فحص السيارات
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <!-- CONTACT -->
+
+                <div class="footer-col">
+
+                    <h3>
+                        معلومات التواصل
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            الجرف الصناعية 2 - سوق عجمان للسيارات - عجمان - الإمارات العربية المتحدة
+                        </li>
+
+                        <li style="direction: ltr; text-align: right;">
+                            +971 50 269 6060
+                        </li>
+
+                        <li>
+                            info@damascusmotors.com
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- COPYRIGHT -->
+
+            <div class="copyright">
+
+                © 2018 Damascus Motors - All Rights Reserved
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script>
+
+        const SHEET_URL = "https://opensheet.elk.sh/17cE8u1dYoJ-USQZJGDnOdjuzHy0r6A_fUW8wHIbRQN4/Cars";
+
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get("code");
+
+        let carData = null;
+
+        async function loadCar() {
+
+            const res = await fetch(SHEET_URL);
+            const data = await res.json();
+
+            carData = data.find(c => c.CODE === code);
+
+            if (!carData) {
+                document.title = "Car Not Found | Damascus Motors";
+
+                document.getElementById("car").innerHTML = `
+        <div style="
+            text-align:center;
+            padding:100px 20px;
+        ">
+            <h1>السيارة غير موجودة</h1>
+            <p style="color:#999;">
+                هذه السيارة لم تعد متاحة على موقعنا.
+            </p>
+
+            <a href="index.html"
+               style="
+                   display:inline-block;
+                   margin-top:20px;
+                   background:rgb(187, 2, 2);
+                   color:#fff;
+                   padding:14px 30px;
+                   border-radius:12px;
+               ">
+                العودة إلى السيارات
+            </a>
+        </div>
+    `;
+
+                // منع محركات البحث من فهرسة الصفحة
+                let metaRobots = document.createElement("meta");
+                metaRobots.name = "robots";
+                metaRobots.content = "noindex, nofollow";
+                document.head.appendChild(metaRobots);
+
+                return;
+            }
+
+            document.getElementById("heroImage").src = carData.mainPhoto;
+
+            document.getElementById("carNameBread").innerText = carData["Motors Name"];
+
+            // SEO ديناميكي
+            document.title = carData["Motors Name"] + " | Damascus Motors";
+
+            document.getElementById("car").innerHTML = `
+
+    <img class="img" src="${carData.mainPhoto}" />
+
+    <div class="content">
+
+      <h1>${carData["Motors Name"]}</h1>
+
+      <div class="price">${carData.Prices}</div>
+
+      <div class="grid">
+
+        <div class="box">
+          <div class="label">الموديل</div>
+          <div class="value">${carData.Model}</div>
+        </div>
+
+        <div class="box">
+          <div class="label">الحالة</div>
+          <div class="value">${carData.Status}</div>
+        </div>
+
+        <div class="box">
+          <div class="label">الممشى</div>
+          <div class="value">${carData.KM}</div>
+        </div>
+
+        <div class="box">
+          <div class="label">المحرك</div>
+          <div class="value">${carData.Engine}</div>
+        </div>
+
+        <div class="box">
+          <div class="label">اللون</div>
+          <div class="value">${carData.Colors}</div>
+        </div>
+
+        <div class="box">
+          <div class="label">VIN</div>
+          <div class="value">--</div>
+        </div>
+
+        <div class="box">
+          <div class="label">القسط الشهري</div>
+          <div class="value">${carData["Monthly Installment"]}</div>
+        </div>
+
+        <div class="box">
+          <div class="label">التمويل</div>
+          <div class="value">${carData["صافي التمويل"]}</div>
+        </div>
+
+      </div>
+
+      <div class="buttons">
+
+        <button class="gold" onclick="copyCarData()">
+  نسخ بيانات السيارة
+</button>
+
+        <a class="dark"
+        target="_blank"
+        href="${carData.googlePhotos}">
+          صور السيارة
+        </a>
+
+
+        <button class="dark" id="status" onclick="generatePDF()">
+          تحميل PDF
+        </button>
+
+      </div>
+
+    </div>
+
+  `;
+
+            loadSimilarCars(data);
+        }
+
+        loadCar();
+
+        function loadSimilarCars(allCars) {
+
+            const similar =
+                allCars
+                    .filter(c =>
+                        c.CODE !== carData.CODE
+                    )
+                    .slice(0, 3);
+
+            const container =
+                document.getElementById("similarCars");
+
+            similar.forEach(car => {
+
+                container.innerHTML += `
+
+      <a
+      class="similar-card"
+      href="car.html?code=${car.CODE}">
+
+        <img src="${car.mainPhoto}">
+
+        <div class="similar-content">
+
+          <h3>
+            ${car["Motors Name"]}
+          </h3>
+
+          <p>
+            ${car.Prices}
+          </p>
+
+        </div>
+
+      </a>
+
+    `;
+
+            });
+
+        }
+
+        function copyCarData() {
+
+            const text = `
+ اسم السيارة: ${carData["Motors Name"]}
+ الموديل: ${carData.Model}
+ السعر: ${carData.Prices}
+ القسط: ${carData["Monthly Installment"]} AED
+ اللون: ${carData.Colors}
+ المحرك: ${carData.Engine}
+ الممشى: ${carData.KM}
+ VIN: ${carData.VIN}
+
+🔗 صور السيارة:
+${carData.googlePhotos}
+  `;
+
+            navigator.clipboard.writeText(text)
+                .then(() => {
+
+                    alert("تم نسخ بيانات السيارة بنجاح 📋");
+
+                })
+                .catch(err => {
+
+                    alert("حدث خطأ أثناء النسخ");
+
+                });
+
+        }
+
+
+        async function generatePDF() {
+            const link = carData.googlePhotos;
+            const status = document.getElementById("status");
+
+            if (!link) {
+                alert("Enter link");
+                return;
+            }
+
+            try {
+                status.innerText = "جاري التحميل...";
+
+                const res = await fetch("https://generate-pdf-0898.onrender.com/generate-pdf", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ url: link })
+                });
+
+                if (!res.ok) throw new Error();
+
+                const blob = await res.blob();
+                const fileURL = window.URL.createObjectURL(blob);
+
+                const a = document.createElement("a");
+                a.href = fileURL;
+                a.download = "car.pdf";
+                a.click();
+
+                status.innerText = "✅ Done";
+            } catch (err) {
+                status.innerText = "❌ Error";
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
